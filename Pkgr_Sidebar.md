@@ -8,5 +8,5 @@
 [v0.5.1](./Validation_v0.5.1)
 
 ### Documents
-[Requirements Specificiation](./testing/validation/requirements_specification)
-[Traceability Matrix](./testing/validation/traceability_matrix)
+[Requirements Specificiation](./requirements_specification)
+[Traceability Matrix](./traceability_matrix)
