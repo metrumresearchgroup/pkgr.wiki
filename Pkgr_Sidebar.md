@@ -1,11 +1,11 @@
 # Pkgr
-[Home](./Home)
+[Home](./Home.md)
 
 ## User Documentation
 
 ## Testing
 ### Notes
-[Testing](./Testing)
+[v0.5.1](./Validation_v0.5.1.md)
 
 ### Documents
 [Requirements Specificiation](./testing/validation/requirements_specification.md)
