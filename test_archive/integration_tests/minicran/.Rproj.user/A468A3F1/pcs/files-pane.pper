@@ -1,0 +1,9 @@
+{
+    "path" : "~/go/src/github.com/metrumresearchgroup/pkgr/integration_tests/minicran",
+    "sortOrder" : [
+        {
+            "ascending" : true,
+            "columnIndex" : 2
+        }
+    ]
+}
