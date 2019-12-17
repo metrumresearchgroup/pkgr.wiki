@@ -1,4 +1,5 @@
 # Testing Documents
 
-[Requirements Specificiation](./requirements_specification.md)
-[Traceability Matrix](./traceability_matrix.md)
+## Documents
+[Requirements Specificiation](./testing/requirements_specification.md)
+[Traceability Matrix](./testing/traceability_matrix.md)
