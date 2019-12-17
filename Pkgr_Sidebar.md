@@ -1,12 +1,12 @@
 # Pkgr
-[Home](./Home.md)
+[Home](./Home)
 
 ## User Documentation
 
 ## Testing
 ### Notes
-[v0.5.1](./Validation_v0.5.1.md)
+[v0.5.1](./Validation_v0.5.1)
 
 ### Documents
-[Requirements Specificiation](./testing/validation/requirements_specification.md)
-[Traceability Matrix](./testing/validation/traceability_matrix.md)
+[Requirements Specificiation](./testing/validation/requirements_specification)
+[Traceability Matrix](./testing/validation/traceability_matrix)
