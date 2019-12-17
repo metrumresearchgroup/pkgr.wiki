@@ -1,4 +1,7 @@
-# Testing Documents
+# Testing
+
+## Notes
+[Testing](./Testing)
 
 ## Documents
 [Requirements Specificiation](./testing/validation/requirements_specification.md)
