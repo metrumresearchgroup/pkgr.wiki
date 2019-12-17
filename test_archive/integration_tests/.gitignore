@@ -1,4 +1,0 @@
-*.log
-**/test-library/*
-custom-cache/
-packrat-lock/
