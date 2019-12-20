@@ -187,7 +187,7 @@ Below are the default settings for non-required pkgr configurations.
   * Loglevel: “info”
   * Rpath: “R”
   * Threads: Number of processors available on system
-  * Cache: System temp directories
+  * Cache: User cache directories
   * Install suggested packages: false
   * Update outdated packages: false
   * Src/binary configurations: System defaults (bin for Mac/Windows, src for Linux)
