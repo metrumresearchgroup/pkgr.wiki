@@ -186,7 +186,7 @@ Below are the default settings for non-required pkgr configurations.
   * Strict mode: disabled
   * Loglevel: “info”
   * Rpath: “R”
-  * Threads: Number of processors available on system
+  * Threads: Number of threads available on system
   * Cache: User cache directories
   * Install suggested packages: false
   * Update outdated packages: false
