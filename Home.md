@@ -1,3 +1,3 @@
 Welcome to the pkgr wiki!
 
-[Validation v0.5.1](./Validation_v0.5.1)
+Please check out the [user manual](./user_manual).
