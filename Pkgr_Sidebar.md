@@ -2,4 +2,4 @@
 [Home](./Home)
 
 ## User Documentation
-[Manual](./User_Manual)
+[Manual]("User Manual")
