@@ -130,7 +130,7 @@ Version: 1
   - Folder must exist
   - Yaml syntax:
   ```
-  Cache: <path_to_desired_folder
+  Cache: <path_to_desired_folder>
   ```
 * Logging Output
   - Settings for logging output.
