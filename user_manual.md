@@ -115,6 +115,7 @@ Version: 1
     - path/to/lib_path_1
     - path/to/lib_path_2
     ...
+    - path/to/lib_path_n
   ```
 
 * Rpath
