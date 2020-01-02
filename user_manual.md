@@ -107,8 +107,15 @@ Version: 1
             Suggests: true
     ```
 * Libpaths 
-  - Allows the user to specify extra libPaths (in addition to the `Library` pkgr will use) that pkgr will check when determining what packages are already installed.
+  - Extra locations (libPaths), in addition to the `Library` field, that pkgr will check when determining what packages are already installed.
   - Use of this feature is not recommended, as environments set up with pkgr ideally have all of their packages managed by pkgr, which will always install to a single directory.
+  - Yaml syntax:
+  ```
+  Libpaths:
+    - path/to/lib_path_1
+    - path/to/lib_path_2
+    ...
+  ```
 
 * Rpath
   - Path to the `R` installation that pkgr should use. Useful for environments where `R` is not on the PATH, or where user needs their package to use non-default version of `R`.
