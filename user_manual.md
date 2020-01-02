@@ -106,8 +106,17 @@ Version: 1
             Type: source
             Suggests: true
     ```
-* Libpaths [[ I don't know what this does]]
-* Rpath [[I don't know what this does in terms of pkgr]]
+* Libpaths 
+  - Allows the user to specify extra libPaths (in addition to the `Library` pkgr will use) that pkgr will check when determining what packages are already installed.
+  - Use of this feature is not recommended, as environments set up with pkgr ideally have all of their packages managed by pkgr, which will always install to a single directory.
+
+* Rpath
+  - Path to the `R` installation that pkgr should use. Useful for environments where `R` is not on the PATH, or where user needs their package to use non-default version of `R`.
+  - Yaml syntax:
+  ```
+  Rpath: path/to/R 
+  ```
+  - Note: should be a path to the R executable. E.g. Unix: `/opt/R/3.6.1/bin/R`, Windows: `<path>/R.exe`
 * Cache directory
   - Directory to use for storing cached files files
   - Folder must exist
