@@ -183,7 +183,7 @@ Version: 1
 * Installation of “Suggested” packages config
   - Yaml syntax
   ```
-  Suggested: <true/false>
+  Suggests: <true/false>
   ```
 * Number of threads to use
   - Yaml syntax
