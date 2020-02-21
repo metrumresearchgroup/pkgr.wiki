@@ -80,12 +80,6 @@ Version: 1
     ```
     Customizations:
       Packages:
-        - <package_name1>:
-            Suggests: <true/false>
-        - <package_name2>:
-            Type: <source/binary>
-        - <package_name3>:
-            Repo: <repo_name as listed in this config file>
         - data.table:
             Suggests: true
             Type: source
