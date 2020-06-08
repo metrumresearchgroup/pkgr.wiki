@@ -74,7 +74,7 @@ Version: 1
 * How to treat "Recommended" Packages in dependencies
   - Decides whether or not to ignore Base-R "Recommended" packages when calculating
   package dependencies.
-  - For more details, see the section on [Base and Recommended packages](#r-base-and-recommended-packages)
+  - For more details, see the section on [Base and Recommended packages](#r-base-and-recommended-packages).
   - Yaml syntax:
 
   ```
