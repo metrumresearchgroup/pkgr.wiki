@@ -40,7 +40,7 @@ All `pkgr` commands follow the format `pkgr <command> <flags>`
 * `--loglevel [info/debug/trace]`: Set the log level to "info", "debug", or "trace".
 * `--update` or `--update=false`: Set pkgr to update outdated packages it finds in the user's library.
 * `--threads [number]`: Set pkgr to use up to the specified number of threads.
-* `--strict` or `--strict=false`: Enable or disable strict mode (see notes)
+* `--strict` or `--strict=false`: Enable or disable strict mode (see [strict mode](#strict-mode))
 * `--help`: List information about a command.
 
 ## pkgr.yml Configuration Options
@@ -71,6 +71,16 @@ Version: 1
     - <repo_name>: "<repo_url>"
     - CRAN_Micro: "https://cran.microsoft.com/snapshot/2018-11-18"
   ```
+* How to treat "Recommended" Packages in dependencies
+  - Decides whether or not to ignore Base-R "Recommended" packages when calculating
+  package dependencies.
+  - For more details, see the section on [Base and Recommended packages](#r-base-and-recommended-packages)
+  - Yaml syntax:
+
+  ```
+  NoRecommended: <true/false>
+  ```
+  - Default: false
 * Customizations
   - Package-specific customizations
     - Repository to install a package from
@@ -100,7 +110,7 @@ Version: 1
             Type: source
             Suggests: true
     ```
-* Libpaths 
+* Libpaths
   - Extra locations (libPaths), in addition to the `Library` field, that pkgr will check when determining what packages are already installed.
   - Use of this feature is not recommended, as environments set up with pkgr ideally have all of their packages managed by pkgr, which will always install to a single directory.
   - Yaml syntax:
@@ -116,7 +126,7 @@ Version: 1
   - Path to the `R` installation that pkgr should use. Useful for environments where `R` is not on the PATH, or where user needs their package to use non-default version of `R`.
   - Yaml syntax:
   ```
-  Rpath: path/to/R 
+  Rpath: path/to/R
   ```
   - Note: should be a path to the R executable. E.g. Unix: `/opt/R/3.6.1/bin/R`, Windows: `<path>/R.exe`
 * Cache directory
@@ -164,31 +174,37 @@ Version: 1
   ```
   Library: <path_to_directory>
   ```
+  - Default: None (either this setting, or `Lockfile Type` _must_ be set.)
 * Update settings (should pkgr attempt to update outdated packages?)
   - Yaml syntax
   ```
   Update: <true/false>
   ```
+  - Default: `false`
 * Logging level
   - Yaml syntax
   ```
   Loglevel: <info/debug/trace>
   ```
+  - Default: `info`
 * Installation of “Suggested” packages config
   - Yaml syntax
   ```
   Suggests: <true/false>
   ```
+  - Default: `false`
 * Number of threads to use
   - Yaml syntax
   ```
   Threads: <number_of_threads>
   ```
+  - Default: Number of threads available on system
 * Strict mode enabled/disabled
   - Yaml syntax
   ```
   Strict: <true/false>
   ```
+  - Default: `false`
 
 ## Default Settings
 Below are the default settings for non-required pkgr configurations.
@@ -202,12 +218,42 @@ Below are the default settings for non-required pkgr configurations.
   * Install suggested packages: false
   * Update outdated packages: false
   * Src/binary configurations: System defaults (bin for Mac/Windows, src for Linux)
+  * NoRecommended option: false (see [details](#r-base-and-recommended-packages))
 
-## Strict Mode
+## Features
+### Strict Mode
 When strict mode is enabled, pkgr will refuse to run if unless the following conditions are satisfied:
 * The library defined in pkgr.yml must exist.
 
-## Rollback Feature
+### Rollback Feature
 If any packages fail to install during a `pkgr install` command, pkgr will attempt to rollback
 the user's specified `Library` to its previous state, removing any installed packages and reverting
 any updated packages.
+
+## Special Behaviors
+### R Base and Recommended Packages
+pkgr maintains a list of the packages that ship with a standard installation of R.
+These packages can be one of two types:
+  - **base**: `base` packages are _always_ shipped an installation of R itself and are specific
+  to that R version. Base packages are not available in CRAN and are only updated
+  when a new version of R is released.
+  - **recommended**: `recommended` packages are similar to `base` packages in their importance,
+  but are not automatically included in every R installation. Unlike `base` packages,
+  `recommended` packages _are_ available on CRAN and can be updated between releases
+  of R.
+
+Since `base` packages are inherent to your version of R, pkgr will never try to
+install or update base packages.
+
+As for `recommended` packages, pkgr will follow the below rules:
+* A `recommended` package listed under the `Packages` section of `pkgr.yml` will
+_always_ be treated like any other package. That means it will be installed to
+`Library` if not already present, and it will be
+either updated or flagged as outdated (depending on your other settings) if a newer version is found.
+* A `recommended` package that is detected as a dependency of another package, but
+is NOT listed under the `Packages` section of `pkgr.yml`, will be treated differently
+depending on the `NoRecommended` setting in `pkgr.yml`.
+  * `NoRecommended: false` (default): The `recommended` package in this scenario
+  will be treated like any other package.
+  * `NoRecommended: true` The `recommended` package in this scenario will
+  be ignored (not installed/updated).
