@@ -161,7 +161,7 @@ Version: 1
 * Lockfile settings
   - Pkgr includes partial support for using pkgr in conjunction with "lockfile-creating packages". The currently-supported packages are `packrat` and `renv`.
   - When `Lockfile` is specified and a `Type` is given, pkgr will install packages to an appropriate directory structure for the "lockfile-creating package" (`Type`) specified. Pkgr will create such directories as needed.
-    - For example, if `Lockfile` is specified with `Type: renv`, pkgr will install packages to `<directory_of_pkgr.yml>/renv/library/R-<R version>/<operating_system_version>/`, If any directories in that structure do not already exist, pkgr will create them.
+    - For example, if `Lockfile` is specified with `Type: renv`, pkgr will install packages to `<directory_of_pkgr.yml>/renv/library/R-<R version>/<operating_system_version>/`.
   - The `Lockfile` setting should not be used with the `Library` setting -- use one or the other.
   - Yaml syntax:
   ```
