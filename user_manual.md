@@ -25,6 +25,10 @@ All `pkgr` commands follow the format `pkgr <command> <flags>`
 
 `pkgr inspect --deps`
 - Prints detailed information about the installation plan pkgr would execute on a `pkgr install` -- provides insight into how pkgr determines dependencies. Must pass the `--deps` flag, or this becomes equivalent to `pkgr install`
+- Additional flags may be passed for more information on dependencies 
+    * `--installed-from`: show package installation source.
+    * `--reverse`: show full recursive dependency tree
+    * `--tree`: show full recursive dependency tree.
 
 `pkgr add [package name]`
 - Adds the given package to the config file. Does not check if package is available on any repos, and does not set any customizations.
