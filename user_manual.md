@@ -119,6 +119,9 @@ Version: 1
             Type: source
             Suggests: true
     ```
+* Additional Customization Notes
+        - From pkgr v2.0.1, there is an [outstanding issue](https://github.com/metrumresearchgroup/pkgr/issues/323)]causing package customizations to override relevant repo customizations.
+
 * Libpaths
   - Extra locations (libPaths), in addition to the `Library` field, that pkgr will check when determining what packages are already installed.
   - Use of this feature is not recommended, as environments set up with pkgr ideally have all of their packages managed by pkgr, which will always install to a single directory.
@@ -130,7 +133,6 @@ Version: 1
     ...
     - path/to/lib_path_n
   ```
-
 * Rpath
   - Path to the `R` installation that pkgr should use. Useful for environments where `R` is not on the PATH, or where user needs their package to use non-default version of `R`.
   - Yaml syntax:
