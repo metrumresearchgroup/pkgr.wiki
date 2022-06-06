@@ -37,8 +37,12 @@ All `pkgr` commands follow the format `pkgr <command> <flags>`
 * `--preview`: Enable preview mode [[ unclear on what this does ]]
 * `--library [path_to_directory]`: Set location for packages to be installed.
 * `--debug`: Enable debug mode (developer only).
+* `--logjson`: log as json
 * `--loglevel [info/debug/trace]`: Set the log level to "info", "debug", or "trace".
 * `--update` or `--update=false`: Set pkgr to update outdated packages it finds in the user's library.
+* `--no-update`: don't update installed packages.
+* `--no-rollback`: Disable rollback
+* `--no-secure`: disable TLS certificate verification
 * `--threads [number]`: Set pkgr to use up to the specified number of threads.
 * `--strict` or `--strict=false`: Enable or disable strict mode (see [strict mode](#strict-mode))
 * `--help`: List information about a command.
