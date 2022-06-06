@@ -120,7 +120,7 @@ Version: 1
             Suggests: true
     ```
 * Additional Customization Notes
-        - From pkgr v2.0.1, there is an [outstanding issue](https://github.com/metrumresearchgroup/pkgr/issues/323)]causing package customizations to override relevant repo customizations.
+  - From pkgr v2.0.1, there is an [outstanding issue](https://github.com/metrumresearchgroup/pkgr/issues/323) causing package customizations to override relevant repo customizations.
 
 * Libpaths
   - Extra locations (libPaths), in addition to the `Library` field, that pkgr will check when determining what packages are already installed.
