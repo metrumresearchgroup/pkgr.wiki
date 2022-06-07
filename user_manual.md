@@ -32,7 +32,7 @@ All `pkgr` commands follow the format `pkgr <command> <flags>`
 
 `pkgr add [package name]`
 - Adds the given package to the config file. Does not check if package is available on any repos, and does not set any customizations.
-    - The `--install` flag may be passed to install packages that are being added
+    - The `--install` flag may be passed to install packages. It may install other packages other than those specified in the add command.
 
 `pkgr remove [package name]`
 - Removes the given package from the config file, if it is there.
