@@ -133,6 +133,12 @@ Version: 1
     ...
     - path/to/lib_path_n
   ```
+* Tarballs
+  - It is also possible to install packages through unpacking a tar file by specifying it in the YAML. For the packages being installed via this method, do not list them under the listed packages. 
+```
+   Tarballs:
+- {path}/{package_name}.tar.gz
+```
 * Rpath
   - Path to the `R` installation that pkgr should use. Useful for environments where `R` is not on the PATH, or where user needs their package to use non-default version of `R`.
   - Yaml syntax:
