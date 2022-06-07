@@ -37,6 +37,21 @@ All `pkgr` commands follow the format `pkgr <command> <flags>`
 `pkgr remove [package name]`
 - Removes the given package from the config file, if it is there.
 
+`pkgr completion`
+- generate the autocompletion script for the specified shell
+
+`pkgr debug`
+- debug with the cli
+
+`pkgr experiment`
+- experiment with the cli
+
+`pkgr load`
+- Checks that installed packages can be loaded
+
+`pkgr run`
+- Run R with the configuration settings used with other R commands
+
 #### Universal Flags (can be applied to any command)
 * `--config [path]`: Path to the `pkgr.yml` file, if not `./pkgr.yml`.
 * `--preview`: Enable preview mode [[ unclear on what this does ]]
