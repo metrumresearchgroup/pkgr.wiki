@@ -149,7 +149,7 @@ Version: 1
     - path/to/lib_path_n
   ```
 * Description 
- - This feature parses a DESCRIPTION file and all of the dependencies will be added to the install plan. The path to the DESCRIPTION needs to be specified in the YAML.
+  - This feature parses a DESCRIPTION file and all of the dependencies will be added to the install plan. The path to the DESCRIPTION needs to be specified in the YAML.
 ```
 Descriptions:
   - DESCRIPTION
