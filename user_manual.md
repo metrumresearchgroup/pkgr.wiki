@@ -148,6 +148,12 @@ Version: 1
     ...
     - path/to/lib_path_n
   ```
+* Description 
+ - This feature parses a DESCRIPTION file and all of the dependencies will be added to the install plan. The path to the DESCRIPTION needs to be specified in the YAML.
+```
+Descriptions:
+  - DESCRIPTION
+```
 * Tarballs
   - It is also possible to install packages through unpacking a tar file by specifying it in the YAML. For the packages being installed via this method, do not list them under the listed packages. 
 ```
