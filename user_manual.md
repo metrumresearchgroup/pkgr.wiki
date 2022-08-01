@@ -5,7 +5,7 @@ All `pkgr` commands follow the format `pkgr <command> <flags>`
 
 ### Commands and Subcommands
 `pkgr` or `pkgr --help`
-* Prints a list of top level pkgr Commands
+* Prints a list of top level pkgr commands
 
 `pkgr plan`
 - Displays information about what pkgr would do if you were to run `pkgr install`
@@ -40,17 +40,15 @@ All `pkgr` commands follow the format `pkgr <command> <flags>`
 `pkgr completion`
 - generate the autocompletion script for the specified shell
 
-`pkgr debug`
-- debug with the cli
-
 `pkgr experiment`
 - experiment with the cli
 
 `pkgr load`
-- Checks that installed packages can be loaded
+- Checks that installed packages can be loaded. 
+- Can be used as a sanity-check 
 
 `pkgr run`
-- Run R with the configuration settings used with other R commands
+- runs R with all the settings/environment that pkgr will use when installing R packages.
 
 #### Universal Flags (can be applied to any command)
 * `--config [path]`: Path to the `pkgr.yml` file, if not `./pkgr.yml`.
@@ -152,7 +150,7 @@ Version: 1
   - This feature parses a DESCRIPTION file and all of the dependencies will be added to the install plan. The path to the DESCRIPTION needs to be specified in the YAML.
 ```
 Descriptions:
-  - DESCRIPTION
+  - {path}/DESCRIPTION
 ```
 * Tarballs
   - It is also possible to install packages through unpacking a tar file by specifying it in the YAML. For the packages being installed via this method, do not list them under the listed packages. 
