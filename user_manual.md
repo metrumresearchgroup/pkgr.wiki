@@ -39,6 +39,11 @@ All `pkgr` commands follow the format `pkgr <command> <flags>`
 
 `pkgr completion`
 - generate the autocompletion script for the specified shell
+- Accepts `bash`, `powershell`, `zsh`, and `fish` as a parameter 
+
+```
+pkgr completion bash 
+``` 
 
 `pkgr experiment`
 - experiment with the cli
