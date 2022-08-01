@@ -43,6 +43,16 @@ All `pkgr` commands follow the format `pkgr <command> <flags>`
 
 ```
 pkgr completion bash 
+
+#Example Output from the start of the generated script
+# bash completion V2 for pkgr                                 -*- shell-script -*-
+
+__pkgr_debug()
+{
+    if [[ -n ${BASH_COMP_DEBUG_FILE:-} ]]; then
+        echo "$*" >> "${BASH_COMP_DEBUG_FILE}"
+    fi
+}
 ``` 
 
 `pkgr experiment`
